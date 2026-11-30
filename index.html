@@ -45,7 +45,21 @@
     <p class="compte" id="compte"></p>
     <a class="attente-lien" href="https://www.twitch.tv/arqueftx" target="_blank" rel="noopener noreferrer">twitch.tv/arqueftx</a>
     <p class="pied-murmure">Ne reste pas trop longtemps.</p>
+
+    <!-- Porte de service : accès avec mot de passe avant l'ouverture -->
+    <button class="serrure-service" id="serrure-service" type="button" aria-label="Accès réservé"></button>
   </section>
+
+  <dialog class="papier papier--cle" id="cle" aria-labelledby="cle-titre">
+    <button class="papier-fermer" id="cle-fermer" type="button" aria-label="Fermer">×</button>
+    <h2 class="papier-titre" id="cle-titre">Accès réservé</h2>
+    <form id="cle-form" class="cle-form">
+      <label class="papier-date" for="cle-mdp">Mot de passe</label>
+      <input id="cle-mdp" class="cle-champ" type="password" inputmode="numeric" autocomplete="off" required />
+      <p class="cle-erreur" id="cle-erreur" aria-live="polite"></p>
+      <button class="cle-entrer" type="submit">Entrer</button>
+    </form>
+  </dialog>
 
   <div class="secrets" id="secrets" role="status" aria-live="polite">
     <span class="secrets-label">Secrets</span>

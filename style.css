@@ -1429,6 +1429,83 @@ body.en-attente .secrets {
   font-size: 0.8rem;
 }
 
+/* Porte de service : une petite serrure discrète en bas à droite */
+.serrure-service {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  z-index: 45;
+  width: 26px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--arete);
+  border-radius: 4px;
+  background:
+    radial-gradient(circle at 50% 38%, #000 0 4px, transparent 5px),
+    linear-gradient(#000, #000) 50% 68% / 3px 9px no-repeat,
+    linear-gradient(135deg, #3d3222, #1f1912);
+  opacity: 0.35;
+  cursor: pointer;
+  transition: opacity 200ms ease-out;
+}
+
+.serrure-service:hover,
+.serrure-service:focus-visible {
+  opacity: 0.9;
+}
+
+.serrure-service:focus-visible {
+  outline: 2px solid var(--ambre);
+  outline-offset: 3px;
+}
+
+.cle-form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.cle-champ {
+  width: 100%;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid #5a463a;
+  border-radius: 3px;
+  background: rgba(255, 250, 235, 0.6);
+  font-family: var(--f-machine);
+  font-size: 1.1rem;
+  letter-spacing: 0.3em;
+  color: var(--encre);
+}
+
+.cle-champ:focus {
+  outline: 2px solid var(--sang);
+  outline-offset: 1px;
+}
+
+.cle-erreur {
+  min-height: 1.2em;
+  margin: 0;
+  font-family: var(--f-machine);
+  font-size: 0.85rem;
+  color: var(--sang);
+}
+
+.cle-entrer {
+  padding: 0.45rem 1rem;
+  border: 2px solid rgba(138, 18, 22, 0.8);
+  background: none;
+  font-family: var(--f-machine);
+  font-size: 0.95rem;
+  letter-spacing: 0.15em;
+  color: var(--sang);
+  cursor: pointer;
+}
+
+.cle-entrer:hover {
+  background: rgba(138, 18, 22, 0.1);
+}
+
 /* À minuit, le calendrier apparaît doucement */
 .page.apparition {
   animation: apparition 1.6s ease-out;

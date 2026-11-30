@@ -3,51 +3,98 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>CalendArq 2026 – Bientôt</title>
-  <meta name="description" content="Le calendrier de l'Avent Twitch d'Arqueftx revient en décembre 2026." />
-  <style>
-    :root {
-      --bg: #050816;
-      --text: #f9fafb;
-      --muted: #9ca3af;
-      --accent: #8b5cf6;
-    }
-    * { box-sizing: border-box; }
-    html, body { height: 100%; }
-    body {
-      margin: 0;
-      display: grid;
-      place-items: center;
-      padding: 1.5rem;
-      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-      background: radial-gradient(circle at 50% 30%, #1e1b4b 0, var(--bg) 60%);
-      color: var(--text);
-      text-align: center;
-    }
-    .logo {
-      display: block;
-      width: clamp(110px, 28vw, 160px);
-      height: auto;
-      margin: 0 auto 1rem;
-      filter: drop-shadow(0 0 18px rgba(139, 92, 246, 0.55));
-    }
-    h1 {
-      margin: 0 0 0.6rem;
-      font-size: clamp(2.2rem, 8vw, 4rem);
-      letter-spacing: 0.02em;
-    }
-    h1 span { color: var(--accent); }
-    p { margin: 0; color: var(--muted); font-size: 1.05rem; line-height: 1.5; }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-  </style>
+  <title>CalendArq 2026</title>
+  <meta name="description" content="Le calendrier de l'Avent Twitch d'Arqueftx. Édition 2026, du 1er au 24 décembre." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&family=Special+Elite&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
 </head>
-<body>
-  <main>
-    <img class="logo" src="logo-arq.png" alt="Logo Arqueftx" width="160" height="160" />
-    <h1>Calend<span>Arq</span> 2026</h1>
-    <p>Le calendrier revient en décembre.<br />
-      En attendant : <a href="https://www.twitch.tv/arqueftx" target="_blank" rel="noopener noreferrer">twitch.tv/arqueftx</a></p>
-  </main>
+<body class="en-attente">
+  <canvas id="cendres" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <div class="guirlande" id="guirlande" aria-hidden="true">
+    <svg viewBox="0 0 1000 100" preserveAspectRatio="none">
+      <path d="M0,8 Q250,92 500,8 Q750,92 1000,8" />
+    </svg>
+  </div>
+
+  <!-- Page d'attente : affichée jusqu'au 1er décembre à minuit, puis s'efface d'elle-même -->
+  <section class="attente" id="attente" aria-label="Bientôt">
+    <img class="logo" src="logo-arq.png" alt="Logo Arqueftx" width="88" height="88" />
+    <p class="surtitre">Édition 2026 · 1 → 24 décembre</p>
+    <h1 class="titre" data-text="CalendArq">CalendArq</h1>
+
+    <div class="case case--porte scellee porte-attente" aria-hidden="true">
+      <span class="interieur"></span>
+      <span class="porte">
+        <span class="panneau panneau--haut"><span class="plaque">1</span></span>
+        <span class="panneau panneau--bas"></span>
+        <span class="gond gond--haut"></span>
+        <span class="gond gond--bas"></span>
+        <span class="poignee"></span>
+        <span class="serrure"></span>
+      </span>
+      <span class="planche planche--1"></span>
+      <span class="planche planche--2"></span>
+    </div>
+
+    <p class="attente-texte">Les portes sont encore condamnées.<br /><em>Quelque chose attend derrière.</em></p>
+    <p class="compte" id="compte"></p>
+    <a class="attente-lien" href="https://www.twitch.tv/arqueftx" target="_blank" rel="noopener noreferrer">twitch.tv/arqueftx</a>
+    <p class="pied-murmure">Ne reste pas trop longtemps.</p>
+  </section>
+
+  <div class="secrets" id="secrets" role="status" aria-live="polite">
+    <span class="secrets-label">Secrets</span>
+    <span class="secrets-marques" id="secrets-marques" aria-hidden="true"></span>
+    <span class="secrets-compte" id="secrets-compte">0/0</span>
+  </div>
+
+  <div class="page">
+    <header class="entete">
+      <img class="logo" src="logo-arq.png" alt="Logo Arqueftx" width="120" height="120" />
+      <p class="surtitre">Édition 2026 · 1 → 24 décembre</p>
+      <h1 class="titre" data-text="CalendArq">CalendArq</h1>
+      <p class="accroche">
+        Le calendrier de l'an dernier n'a jamais été rangé.<br />
+        Chaque jour, une case s'ouvre sur le jeu du stream.
+        Le 24, quelqu'un repartira avec un jeu… <em>les autres resteront.</em>
+      </p>
+    </header>
+
+    <section class="notes" aria-label="Informations">
+      <article class="note">
+        <h2>Comment ça marche</h2>
+        <p>Une case par jour. Elle ne s'ouvre qu'à sa date. N'essaie pas de <span class="anomalie" data-text="forcer">forcer</span> les autres.</p>
+      </article>
+      <article class="note note--rouge">
+        <h2>Le tirage du 24</h2>
+        <p>Les règles de participation seront affichées ici après le stream du 1<sup>er</sup> décembre.</p>
+      </article>
+    </section>
+
+    <main>
+      <div class="grille" id="grille" aria-label="Calendrier de l'Avent"></div>
+    </main>
+
+    <footer class="pied">
+      <p>CalendArq · <a href="https://www.twitch.tv/arqueftx" target="_blank" rel="noopener noreferrer">twitch.tv/arqueftx</a></p>
+      <p class="pied-murmure">Ne reste pas trop longtemps.</p>
+    </footer>
+  </div>
+
+  <dialog class="papier" id="papier" aria-labelledby="papier-titre">
+    <button class="papier-fermer" id="papier-fermer" aria-label="Fermer">×</button>
+    <p class="papier-date" id="papier-date"></p>
+    <h2 class="papier-titre" id="papier-titre"></h2>
+    <div class="papier-texte" id="papier-texte"></div>
+    <a class="papier-lien" id="papier-lien" href="https://www.twitch.tv/arqueftx" target="_blank" rel="noopener noreferrer">→ rejoindre le stream</a>
+    <span class="tampon" id="papier-tampon">OUVERTE</span>
+  </dialog>
+
+  <script src="script.js"></script>
 </body>
 </html>

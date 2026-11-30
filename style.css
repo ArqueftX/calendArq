@@ -1351,6 +1351,46 @@ body.en-attente .secrets {
   animation: battement 2.6s ease-in-out infinite;
 }
 
+/* Minuit : la porte n°1 est déverrouillée, une lumière ambrée passe dessous,
+   elle tremble de temps en temps et attend qu'on clique. */
+.porte-attente.prete {
+  cursor: pointer;
+}
+
+.porte-attente.prete .interieur {
+  background:
+    linear-gradient(to top, rgba(233, 166, 74, 0.95), rgba(233, 166, 74, 0.3) 5%, transparent 20%),
+    #050302;
+}
+
+.porte-attente.prete .porte {
+  animation: appel-battant 2.4s ease-in-out infinite;
+}
+
+.porte-attente.prete:hover .porte,
+.porte-attente.prete:focus-visible .porte {
+  transform: rotateY(-16deg);
+}
+
+.porte-attente.prete:focus-visible {
+  outline: 2px solid var(--ambre);
+  outline-offset: 4px;
+}
+
+/* Au clic, elle s'ouvre en grand sur la lueur rouge */
+.porte-attente.entree .porte {
+  animation: none;
+  transform: rotateY(-75deg);
+  filter: brightness(0.7);
+  transition-duration: 900ms;
+}
+
+.porte-attente.entree .interieur {
+  background:
+    radial-gradient(ellipse at 70% 60%, rgba(200, 34, 42, 0.75), transparent 70%),
+    #070303;
+}
+
 .attente-texte {
   margin: 0 0 1rem;
   font-size: 1.2rem;

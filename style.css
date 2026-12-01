@@ -1197,6 +1197,27 @@ body {
 
 .papier-lien[hidden] { display: none; }
 
+/* Effet « Outlast » : le papier vu à travers un caméscope en vision nocturne.
+   Le fond (REC, pile, heure, cadre) est ajouté par le JS. */
+.papier.effet-outlast {
+  filter: grayscale(1) sepia(1) hue-rotate(62deg) saturate(2.4) brightness(0.92) contrast(1.15);
+}
+
+.papier.effet-outlast[open] {
+  animation:
+    papier-entree 380ms ease-out,
+    vision-nocturne 0.14s steps(2) 0.4s infinite;
+}
+
+@keyframes vision-nocturne {
+  0%   { opacity: 1; }
+  50%  { opacity: 0.93; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .papier.effet-outlast[open] { animation: none; }
+}
+
 .tampon {
   position: absolute;
   right: 1.2rem;

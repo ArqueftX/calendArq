@@ -198,6 +198,52 @@ body {
   100% { box-shadow: 0 6px 18px rgba(0, 0, 0, 0.7); }
 }
 
+/* ---------- Bouton musique (coin haut gauche) ---------- */
+
+.musique {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 10px;
+  border: 1px solid var(--arete);
+  background: rgba(10, 9, 8, 0.88);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.7);
+  font-family: var(--f-machine);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--os-terne);
+  transform: rotate(-1.5deg);
+  cursor: pointer;
+}
+
+.musique:hover {
+  color: var(--os);
+  border-color: #4a3a2a;
+}
+
+.musique:focus-visible {
+  outline: 2px solid var(--ambre);
+  outline-offset: 3px;
+}
+
+.musique-icone {
+  font-size: 1rem;
+  line-height: 1;
+  color: var(--ambre);
+}
+
+.musique.coupee .musique-icone {
+  color: var(--os-terne);
+  text-decoration: line-through;
+  text-decoration-color: var(--sang-vif);
+  text-decoration-thickness: 2px;
+}
+
 /* ---------- Mise en page ---------- */
 
 .page {

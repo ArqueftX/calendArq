@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&family=Special+Elite&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=499cd771" />
+  <link rel="stylesheet" href="style.css?v=11f48adc" />
 </head>
 <body class="en-attente">
   <canvas id="cendres" aria-hidden="true"></canvas>
@@ -57,7 +57,10 @@
       <label class="papier-date" for="cle-mdp">Mot de passe</label>
       <input id="cle-mdp" class="cle-champ" type="password" inputmode="numeric" autocomplete="off" required />
       <p class="cle-erreur" id="cle-erreur" aria-live="polite"></p>
-      <button class="cle-entrer" type="submit">Entrer</button>
+      <div class="cle-actions">
+        <button class="cle-entrer" type="submit">Entrer</button>
+        <button class="cle-entrer cle-zero" id="cle-zero" type="submit">Tout refermer chez moi</button>
+      </div>
     </form>
   </dialog>
 
@@ -102,6 +105,7 @@
     <footer class="pied">
       <p>CalendArq · <a href="https://www.twitch.tv/arqueftx" target="_blank" rel="noopener noreferrer">twitch.tv/arqueftx</a></p>
       <p class="pied-murmure">Ne reste pas trop longtemps.</p>
+      <button class="serrure-service serrure-service--pied" id="serrure-pied" type="button" aria-label="Accès réservé"></button>
     </footer>
   </div>
 
@@ -114,6 +118,6 @@
     <span class="tampon" id="papier-tampon">OUVERTE</span>
   </dialog>
 
-  <script src="script.js?v=ceff747c"></script>
+  <script src="script.js?v=e7e7112c"></script>
 </body>
 </html>

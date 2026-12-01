@@ -1558,6 +1558,20 @@ body.en-attente .secrets {
   color: var(--sang);
 }
 
+.cle-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Serrure de service du pied de page : même serrure, rangée sous le texte */
+.serrure-service--pied {
+  position: static;
+  display: block;
+  margin: 1rem auto 0;
+  opacity: 0.18;
+}
+
 .cle-entrer {
   padding: 0.45rem 1rem;
   border: 2px solid rgba(138, 18, 22, 0.8);
@@ -1571,6 +1585,12 @@ body.en-attente .secrets {
 
 .cle-entrer:hover {
   background: rgba(138, 18, 22, 0.1);
+}
+
+.cle-zero {
+  border-color: rgba(90, 70, 58, 0.6);
+  font-size: 0.8rem;
+  color: #5a463a;
 }
 
 /* À minuit, le calendrier apparaît doucement */

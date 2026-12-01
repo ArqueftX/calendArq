@@ -201,7 +201,7 @@ body {
 /* ---------- Bouton musique (coin haut gauche) ---------- */
 
 .musique {
-  position: absolute;
+  position: fixed; /* toujours à portée de main, même en bas de page */
   top: 14px;
   left: 14px;
   z-index: 45;

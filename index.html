@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&family=Special+Elite&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=ba67df4a" />
+  <link rel="stylesheet" href="style.css?v=8ee7c26a" />
 </head>
 <body class="en-attente">
   <canvas id="cendres" aria-hidden="true"></canvas>
@@ -18,6 +18,27 @@
   <div class="guirlande" id="guirlande" aria-hidden="true">
     <svg viewBox="0 0 1000 100" preserveAspectRatio="none">
       <path d="M0,8 Q250,92 500,8 Q750,92 1000,8" />
+    </svg>
+  </div>
+
+  <!-- La lampe du plafond : allumée pour l'instant (classe « eteinte » pour la couper) -->
+  <div class="lampe" id="lampe" aria-hidden="true">
+    <svg viewBox="0 0 80 100" width="80" height="100">
+      <defs>
+        <linearGradient id="lampe-metal" x1="0" x2="1">
+          <stop offset="0" stop-color="#15100d" />
+          <stop offset="0.45" stop-color="#3d3129" />
+          <stop offset="1" stop-color="#120d0a" />
+        </linearGradient>
+      </defs>
+      <path d="M40 0V30" stroke="#0b0806" stroke-width="2.5" />
+      <rect x="34" y="28" width="12" height="9" rx="1.5" fill="#2a211b" />
+      <circle class="lampe-ampoule" cx="40" cy="74" r="9" />
+      <path d="M31 36H49L72 68Q40 77 8 68Z" fill="url(#lampe-metal)" stroke="#0b0806" stroke-width="1" />
+      <path d="M33 40H47" stroke="rgba(255, 230, 200, 0.12)" stroke-width="1" />
+      <ellipse class="lampe-dessous" cx="40" cy="68.5" rx="32" ry="5" />
+      <circle class="lampe-ampoule lampe-ampoule--bas" cx="40" cy="74" r="9" />
+      <path class="lampe-filament" d="M36 75q2-5 4 0t4 0" fill="none" stroke-width="1" />
     </svg>
   </div>
 

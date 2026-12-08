@@ -1819,3 +1819,65 @@ body.en-attente .secrets {
 @media (prefers-reduced-motion: reduce) {
   .presage { animation: none; }
 }
+
+/* ---------- La lampe du plafond, tout en haut de la page ----------
+   Elle ne projette aucune lumière sur la page : seule l'ampoule est allumée.
+   Ajouter la classe « eteinte » sur .lampe pour la couper. */
+.lampe {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 6;
+  width: 80px;
+  height: 100px;
+  margin-left: -40px;
+  transform-origin: 50% 0;
+  pointer-events: none;
+  animation: lampe-balance 6s ease-in-out infinite alternate;
+}
+
+.lampe svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Plus petite sur téléphone, pour ne pas toucher le logo */
+@media (max-width: 600px) {
+  .lampe {
+    width: 56px;
+    height: 70px;
+    margin-left: -28px;
+  }
+}
+
+.lampe-ampoule {
+  fill: #ffd98a;
+  filter: drop-shadow(0 0 5px rgba(255, 205, 120, 0.9));
+}
+
+/* Le bas de l'ampoule, qui dépasse sous l'abat-jour */
+.lampe-ampoule--bas { clip-path: inset(38% 0 0 0); }
+
+.lampe-dessous { fill: #6b4a22; }
+.lampe-filament { stroke: #fff6dc; }
+
+.lampe.eteinte .lampe-ampoule {
+  fill: #2b2622;
+  filter: none;
+}
+
+.lampe.eteinte .lampe-dessous { fill: #0b0806; }
+.lampe.eteinte .lampe-filament { stroke: #4a4038; }
+
+body.en-attente .lampe { display: none; }
+
+@keyframes lampe-balance {
+  from { rotate: -1.6deg; }
+  to   { rotate: 1.6deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lampe { animation: none; }
+}

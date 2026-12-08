@@ -1791,3 +1791,31 @@ body.en-attente .secrets {
   .case--porte.ouverte.glitch .interieur::after,
   .case--porte.ouverte.glitch .interieur-titre { animation: none; }
 }
+
+/* ---------- Le présage, sous la grille : une phrase violette qui bugue comme la case 7 ---------- */
+.presage {
+  margin: 2.4rem auto 0;
+  text-align: center;
+  font-family: var(--f-machine);
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  color: #b98cff;
+  opacity: 0.8;
+  text-shadow: 0 0 10px rgba(150, 60, 230, 0.65);
+  animation: presage 4.3s steps(1) infinite;
+}
+
+@keyframes presage {
+  0%, 100% { opacity: 0.8; translate: 0 0; text-shadow: 0 0 10px rgba(150, 60, 230, 0.65); }
+  7%  { opacity: 1; translate: -3px 0; text-shadow: 3px 0 #9ff3ff, -3px 0 #ff9be6; }
+  9%  { opacity: 0.25; translate: 2px 0; text-shadow: 0 0 10px rgba(150, 60, 230, 0.65); }
+  11% { opacity: 0.8; translate: 0 0; text-shadow: 0 0 10px rgba(150, 60, 230, 0.65); }
+  54% { opacity: 1; translate: 4px 1px; text-shadow: -4px 0 #9ff3ff, 4px 0 #ff9be6; }
+  56% { opacity: 0.8; translate: 0 0; text-shadow: 0 0 10px rgba(150, 60, 230, 0.65); }
+  83% { opacity: 0.15; translate: 0 0; text-shadow: 0 0 10px rgba(150, 60, 230, 0.65); }
+  85% { opacity: 0.8; translate: 0 0; text-shadow: 0 0 10px rgba(150, 60, 230, 0.65); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .presage { animation: none; }
+}

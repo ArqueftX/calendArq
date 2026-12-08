@@ -1713,6 +1713,22 @@ body.en-attente .secrets {
   mix-blend-mode: screen;
 }
 
+/* Une lueur violette à la place du rouge des autres portes */
+.case--porte.ouverte.glitch .interieur {
+  background:
+    radial-gradient(ellipse at 70% 60%, rgba(150, 60, 230, 0.6), transparent 70%),
+    #06030a;
+}
+
+.case.case--porte.ouverte.glitch {
+  border-color: rgba(120, 50, 190, 0.6);
+}
+
+.case.case--porte.ouverte.glitch:hover,
+.case.case--porte.ouverte.glitch:focus-visible {
+  border-color: #a45cff;
+}
+
 /* Les étincelles : des points qui s'allument à des endroits différents */
 .case--porte.ouverte.glitch .interieur::before {
   inset: 0;

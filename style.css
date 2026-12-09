@@ -1881,3 +1881,68 @@ body.en-attente .lampe { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .lampe { animation: none; }
 }
+
+/* Révélation (case 10) : compte à rebours jusqu'à l'heure du jeu, puis une flèche vers la vraie case */
+.revelation {
+  margin-top: 1.1rem;
+  font-family: var(--f-machine);
+}
+
+.revelation-chrono {
+  display: block;
+  font-size: 1.7rem;
+  letter-spacing: 0.06em;
+  color: var(--sang);
+  font-variant-numeric: tabular-nums;
+}
+
+.revelation-chrono small {
+  font-size: 0.55em;
+  margin-left: 0.08em;
+  opacity: 0.75;
+}
+
+.revelation-barre {
+  display: block;
+  height: 6px;
+  margin-top: 0.5rem;
+  background: rgba(40, 28, 20, 0.18);
+  border: 1px solid rgba(40, 28, 20, 0.35);
+  overflow: hidden;
+}
+
+.revelation-barre span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: repeating-linear-gradient(-45deg, var(--sang) 0 8px, #8f0e17 8px 16px);
+  background-size: 22.6px 100%;
+  animation: revelation-charge 1.2s linear infinite;
+}
+
+@keyframes revelation-charge {
+  to { background-position: 22.6px 0; }
+}
+
+.revelation-fleche {
+  padding: 0;
+  font: inherit;
+  font-size: 1.15rem;
+  color: var(--sang);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  animation: revelation-appel 1.4s ease-in-out infinite;
+}
+
+@keyframes revelation-appel {
+  50% { translate: 5px 0; }
+}
+
+.revelation-retard { font-style: italic; opacity: 0.8; }
+
+@media (prefers-reduced-motion: reduce) {
+  .revelation-barre span, .revelation-fleche { animation: none; }
+}

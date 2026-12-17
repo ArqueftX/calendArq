@@ -1946,3 +1946,79 @@ body.en-attente .lampe { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .revelation-barre span, .revelation-fleche { animation: none; }
 }
+
+/* ---------- À partir du 18 décembre, minuit : tout s'éteint ----------
+   body.noir : lampe et guirlande coupées (classes posées par le script), page presque noire,
+   « dArq » du titre rouge sang. body.noir-anime : seulement pendant le passage, pour les fondus. */
+body.noir {
+  background:
+    radial-gradient(ellipse 70% 40% at 50% 0%, rgba(90, 0, 8, 0.12), transparent 70%),
+    #020203;
+}
+
+/* Le noir gagne depuis les bords ; le haut de la page (le titre) reste lisible */
+.vignette::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(ellipse 80% 75% at 50% 40%, transparent 30%, rgba(0, 0, 0, 0.62) 68%, rgba(0, 0, 0, 0.97) 100%);
+}
+body.noir .vignette::after { opacity: 1; }
+
+body.noir .page > .notes,
+body.noir .page > main,
+body.noir .page > .pied,
+body.noir .entete > :not(.titre) {
+  filter: brightness(0.42) saturate(0.55);
+}
+/* Le logo garde son sursaut, mais dans le noir */
+body.noir .entete > .logo { opacity: 0.45; }
+
+/* Une case qu'on survole sort un peu de l'ombre, comme à la bougie */
+body.noir .case:hover,
+body.noir .case:focus-visible {
+  filter: brightness(1.8);
+}
+
+body.noir .secrets,
+body.noir .musique { opacity: 0.6; }
+body.noir .secrets:hover,
+body.noir .musique:hover,
+body.noir .musique:focus-visible { opacity: 1; }
+
+body.noir .titre {
+  color: #5b544b;
+  text-shadow: none;
+}
+
+body.noir .titre-darq {
+  color: #9a0911;
+  text-shadow: 0 0 14px rgba(170, 0, 14, 0.5), 0 2px 1px #2a0004;
+  animation: darq-pouls 2.2s infinite;
+}
+
+/* Deux battements, comme le cœur de la musique */
+@keyframes darq-pouls {
+  0%, 30%, 100% { text-shadow: 0 0 14px rgba(170, 0, 14, 0.5), 0 2px 1px #2a0004; }
+  5%  { text-shadow: 0 0 26px rgba(205, 0, 18, 0.85), 0 2px 1px #2a0004; }
+  14% { text-shadow: 0 0 12px rgba(170, 0, 14, 0.45), 0 2px 1px #2a0004; }
+  19% { text-shadow: 0 0 20px rgba(190, 0, 16, 0.7), 0 2px 1px #2a0004; }
+}
+
+/* Le passage, en direct */
+body.noir-anime .vignette::after { transition: opacity 4s ease-in; }
+body.noir-anime .page > .notes,
+body.noir-anime .page > main,
+body.noir-anime .page > .pied,
+body.noir-anime .entete > :not(.titre) { transition: filter 4s ease-in; }
+body.noir-anime .entete > .logo { transition: opacity 4s ease-in; }
+body.noir-anime .titre { transition: color 3s ease 1s, text-shadow 3s ease 1s; }
+body.noir-anime .titre-darq { transition: color 2.5s ease-in 2.5s; }
+body.noir-anime .secrets,
+body.noir-anime .musique { transition: opacity 3s ease; }
+body.noir-anime { transition: background 4s ease-in; }
+
+@media (prefers-reduced-motion: reduce) {
+  body.noir .titre-darq { animation: none; }
+}

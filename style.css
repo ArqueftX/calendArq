@@ -2073,3 +2073,12 @@ body.noir-anime { transition: background 4s ease-in; }
 @media (prefers-reduced-motion: reduce) {
   .lueur-24 { animation: none; opacity: 0.7; }
 }
+
+/* ---------- À partir du 19/12 : l'arc violet entre la porte 7 et la porte 17 ----------
+   Une toile posée par le script par-dessus la grille ; elle ne fait qu'ajouter de la lumière. */
+.lien-7-17 {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
